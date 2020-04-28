@@ -1,8 +1,8 @@
 A description of breaking changes introduced in `v0` of `sysl-go` and their remediation measures.
 
-- [v0.1.0 - Build metadata](#v0.1.0---build-metadata)
-- [v0.5.0 - Error mapping](#v0.5.0---error-mapping)
-- [v0.13.0 - Error mapping](#v0.13.0---load-config)
+- [v0.1.0 - Build metadata](#v010---build-metadata)
+- [v0.5.0 - Error mapping](#v050---error-mapping)
+- [v0.13.0 - Load config](#v0130---load-config)
 
 ## v0.1.0 - Build metadata
 https://github.com/anz-bank/sysl-go/releases/tag/v0.1.0 - [4e7e986](https://github.com/anz-bank/sysl-go/tree/4e7e9869973d3b8a875ef314c1ffb32cf34d6847)
