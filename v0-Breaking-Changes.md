@@ -70,7 +70,7 @@ Please note that the `err` passed through is currently guaranteed to be a `Serve
 
 Errors defined in `sysl` can be used an as `error` and will automatically be mapped to an appropriate `HTTPError` if `nil` is returned from `MapError`.
 
-## v0.13.0 Load config
+## v0.13.0 - Load config
 
 This change does the following:
 1. Renames `config.ReadConfig` to `config.LoadConfig`.
