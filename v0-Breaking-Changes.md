@@ -65,3 +65,67 @@ Please note that the `err` passed through is currently guaranteed to be a `Serve
 ```
 
 Errors defined in `sysl` can be used an as `error` and will automatically be mapped to an appropriate `HTTPError` if `nil` is returned from `MapError`.
+
+## [WIP] Admin config
+
+Separates admin server and config from REST and GRPC managers.
+
+This change does the following:
+1. Renames `Manager` to `RestManager`.
+2. Renames `HandlerInitialiser` to `RestHandlerInitialiser`.
+3. Moves `LibraryConfig` from `RestManager` (previously `Manager`) to `core.Server` argument.
+4. Moves the `AdminServerConfig` from `RestManager` (previously `Manager`) to `LibraryConfig`.
+
+#### Remediation
+
+1. Fix compilation issues due to `HandlerInitialiser` rename:
+
+```go
+// old
+func (h *HandlerManager) EnabledHandlers() []handlerinitialiser.HandlerInitialiser { ... }
+
+// new
+func (h *HandlerManager) EnabledHandlers() []handlerinitialiser.RestHandlerInitialiser { ... }
+```
+
+2. Pass `LibraryConfig` into `core.Server`:
+
+```go
+// old
+func Server(
+    ctx context.Context, 
+    name string, 
+    rest RestManager, 
+    grpc GrpcManager, 
+    logger *logrus.Logger, 
+    prom *prometheus.Registry)
+
+// new
+func Server(
+    ctx context.Context, 
+    name string, 
+    cfg *config.LibraryConfig  // new
+    rest RestManager, 
+    grpc GrpcManager, 
+    logger *logrus.Logger, 
+    prom *prometheus.Registry)
+```
+
+3. Move `adminServer` config to `config.yaml` root:
+
+```yaml
+# old
+server:  # or other custom name
+  adminServer:
+    contextTimeout: 2s
+    http:
+        basePath: /admin
+    ...
+
+# new
+adminServer:
+  contextTimeout: 2s
+  http:
+      basePath: /admin
+  ...
+```
