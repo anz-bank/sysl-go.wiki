@@ -144,28 +144,40 @@ adminServer:
   ...
 ```
 
-## [WIP] Remove necessity for `*.Config` to be a `Validator
+## [WIP] Remove necessity for "Config()" to return a "Validator"
 The current declaration of config instances within sysl-go have a requirement that they are validator.Validator instances. This removes the necessity for config to be a validator. 
  
 This change does the following:
-1. Change return type of config method in HandlerInitialiser interface.
-Old:
-type HandlerInitialiser interface 
-	Config() validator.Validator
-}
+1. Change Config() return type in handlerinitialiser.HandlerInitialiser interface.
+2. Change Config() return type in core.RestGenCallback interface
 
-New:
+Remediation:
+
+1. Update Config() in handlerinitialiser.HandlerInitialiser.
+```go
+// old:
+type HandlerInitialiser interface
+        Config() validator.Validator
+}
+```
+```go
+// new:
 type HandlerInitialiser interface {
-	Config() interface{}
+        Config() interface{}
 }
+```
 
-2. Change return type of config method in RestGenCallback interface
-Old:
+2. Update Config() in core.RestGenCallback.
+
+```go
+// old:
 type RestGenCallback interface {
 	Config() validator.Validator
 }
-
-New:
+```
+```go
+// new:
 type RestGenCallback interface {
 	Config() interface{}
 }
+```
