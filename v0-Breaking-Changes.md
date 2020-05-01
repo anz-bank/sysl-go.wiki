@@ -143,3 +143,29 @@ adminServer:
       basePath: /admin
   ...
 ```
+
+## [WIP] Remove necessity for `*.Config` to be a `Validator
+The current declaration of config instances within sysl-go have a requirement that they are validator.Validator instances. This removes the necessity for config to be a validator. 
+ 
+This change does the following:
+1. Change return type of config method in HandlerInitialiser interface.
+Old:
+type HandlerInitialiser interface 
+	Config() validator.Validator
+}
+
+New:
+type HandlerInitialiser interface {
+	Config() interface{}
+}
+
+2. Change return type of config method in RestGenCallback interface
+Old:
+type RestGenCallback interface {
+	Config() validator.Validator
+}
+
+New:
+type RestGenCallback interface {
+	Config() interface{}
+}
