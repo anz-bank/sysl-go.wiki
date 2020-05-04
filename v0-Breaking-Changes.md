@@ -3,6 +3,7 @@ A description of breaking changes introduced in `v0` of `sysl-go` and their reme
 - [v0.1.0 - Build metadata](#v010---build-metadata)
 - [v0.5.0 - Error mapping](#v050---error-mapping)
 - [v0.13.0 - Load config](#v0130---load-config)
+- [v0.17.0 - Config validator](#v0170---config-validator)
 
 ## v0.1.0 - Build metadata
 https://github.com/anz-bank/sysl-go/releases/tag/v0.1.0 - [4e7e986](https://github.com/anz-bank/sysl-go/tree/4e7e9869973d3b8a875ef314c1ffb32cf34d6847)
@@ -80,6 +81,43 @@ This change does the following:
 
 1. Change calls from `config.ReadConfig` to `config.LoadConfig`.
 
+## v0.17.0 - Config validator
+
+The current declaration of `Config` instances within `sysl-go` have a requirement that they are `validator.Validator` instances. This removes the necessity for config to be a validator. 
+ 
+This change does the following:
+1. Change `Config` return type in `handlerinitialiser.HandlerInitialiser` interface.
+2. Change `Config` return type in `core.RestGenCallback` interface
+
+#### Remediation
+
+1. Update `Config` in `handlerinitialiser.HandlerInitialiser`.
+```go
+// old:
+type HandlerInitialiser interface
+    Config() validator.Validator
+}
+
+// new:
+type HandlerInitialiser interface {
+    Config() interface{}
+}
+```
+
+2. Update `Config in `core.RestGenCallback`.
+
+```go
+// old:
+type RestGenCallback interface {
+    Config() validator.Validator
+}
+
+// new:
+type RestGenCallback interface {
+    Config() interface{}
+}
+```
+
 ## [WIP] Admin config
 
 Separates admin server and config from REST and GRPC managers.
@@ -142,42 +180,4 @@ adminServer:
   http:
       basePath: /admin
   ...
-```
-
-## [WIP] Remove necessity for "Config()" to return a "Validator"
-The current declaration of config instances within sysl-go have a requirement that they are validator.Validator instances. This removes the necessity for config to be a validator. 
- 
-This change does the following:
-1. Change Config() return type in handlerinitialiser.HandlerInitialiser interface.
-2. Change Config() return type in core.RestGenCallback interface
-
-Remediation:
-
-1. Update Config() in handlerinitialiser.HandlerInitialiser.
-```go
-// old:
-type HandlerInitialiser interface
-        Config() validator.Validator
-}
-```
-```go
-// new:
-type HandlerInitialiser interface {
-        Config() interface{}
-}
-```
-
-2. Update Config() in core.RestGenCallback.
-
-```go
-// old:
-type RestGenCallback interface {
-	Config() validator.Validator
-}
-```
-```go
-// new:
-type RestGenCallback interface {
-	Config() interface{}
-}
 ```
