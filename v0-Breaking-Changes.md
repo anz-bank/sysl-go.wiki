@@ -82,6 +82,7 @@ This change does the following:
 1. Change calls from `config.ReadConfig` to `config.LoadConfig`.
 
 ## v0.17.0 - Config validator
+https://github.com/anz-bank/sysl-go/releases/tag/v0.17.0 - [eedeba9](https://github.com/anz-bank/sysl-go/tree/eedeba910dcdb036374e966dab0d53f1cc5fbc39)
 
 The current declaration of `Config` instances within `sysl-go` have a requirement that they are `validator.Validator` instances. This removes the necessity for config to be a validator. 
  
