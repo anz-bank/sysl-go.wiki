@@ -104,7 +104,7 @@ type HandlerInitialiser interface {
 }
 ```
 
-2. Update `Config in `core.RestGenCallback`.
+2. Update `Config` in `core.RestGenCallback`.
 
 ```go
 // old:
