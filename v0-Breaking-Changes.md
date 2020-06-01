@@ -4,6 +4,7 @@ A description of breaking changes introduced in `v0` of `sysl-go` and their reme
 - [v0.5.0 - Error mapping](#v050---error-mapping)
 - [v0.13.0 - Load config](#v0130---load-config)
 - [v0.17.0 - Config validator](#v0170---config-validator)
+- [v0.28.0 - GRPC interceptor](#v0280---grpc-interceptor)
 
 ## v0.1.0 - Build metadata
 https://github.com/anz-bank/sysl-go/releases/tag/v0.1.0 - [4e7e986](https://github.com/anz-bank/sysl-go/tree/4e7e9869973d3b8a875ef314c1ffb32cf34d6847)
@@ -116,6 +117,21 @@ type RestGenCallback interface {
 // new:
 type RestGenCallback interface {
     Config() interface{}
+}
+```
+
+## v0.28.0 - GRPC interceptor
+https://github.com/anz-bank/sysl-go/releases/tag/v0.28.0 - [453f8db](https://github.com/anz-bank/sysl-go/commit/453f8dbab6ae8992e6cec94a0e3e9560016e03fc)
+
+This change does the following:
+1. Adds the `Interceptors` method to the `core.GrpcManager` interface.
+
+#### Remediation
+
+1. Add the `Interceptors` method to the `core.GrpcManager` implementation.
+```go
+func (h *CustomGrpcManager) Interceptors() []grpc.UnaryServerInterceptor {
+    return []grpc.UnaryServerInterceptor{}
 }
 ```
 
